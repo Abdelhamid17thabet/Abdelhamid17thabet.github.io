@@ -6,13 +6,13 @@ const SITE = {
   board: 'green',            // the colour of the board: 'green', 'blue', 'red', 'purple' or 'black'
 
   name: 'Abdelhamid Thabet',
-  role: 'PLC and Automation Engineer',
+  role: 'Automation and Embedded Engineer',
   line: 'Mechatronics graduate who programs PLCs, sets up motor drives and builds embedded control systems.',
   note: '',
 
   about: [
-    "I am a mechatronics graduate of the German University in Cairo, focused on PLC programming and industrial control. I wrote the ladder logic for 8 simulated production lines on Siemens S7-1200, and tested lab programs on physical Siemens, Allen-Bradley and Schneider PLCs.",
-    "I also supported PLC production line maintenance during an internship at a pharmaceutical factory, and worked on embedded control software as a trainee at Valeo. I am looking for an entry-level PLC, automation or control engineer role.",
+    "I am a mechatronics graduate of the German University in Cairo, focused on industrial automation and embedded systems. I wrote the ladder logic for 8 simulated production lines on Siemens S7-1200, and tested lab programs on physical Siemens, Allen-Bradley and Schneider PLCs.",
+    "I also supported PLC production line maintenance during an internship at a pharmaceutical factory, and worked on embedded control software as a trainee at Valeo. I am open to any engineering role. My first choices are embedded, automation and control engineering.",
   ],
   photo: '',                 // optional: put a picture in the media folder and write 'media/me.jpg'
 
@@ -370,7 +370,7 @@ const SITE = {
 
   /* An empty one is not shown. cv is a PDF in the media folder. */
   contact: {
-    text: 'Open to entry-level automation, PLC and control roles.',
+    text: 'Open to any engineering role. First choices: embedded, automation and control.',
     email: 'abdelhamid17thabet@gmail.com',
     phone: '+20 106 626 8217',
     linkedin: 'https://www.linkedin.com/in/abdelhamid-thabet/',
