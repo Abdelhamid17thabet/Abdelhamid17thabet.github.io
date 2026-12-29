@@ -283,6 +283,7 @@ const SITE = {
     },
     {
       name: 'Embedded Systems Essentials Course',
+      image: 'certificate-siemens-embedded.jpg',
       by: 'Siemens Digital Industries Software', year: 'July to September 2025',
       about: 'An intensive program in embedded system design and development.',
       did: ['Completed the program and received its Certificate of Achievement.'],
@@ -295,6 +296,7 @@ const SITE = {
     },
     {
       name: 'AUTOSAR Software Design Course',
+      image: 'certificate-edges-autosar.jpg',
       by: 'Edges For Training', year: 'October 2024', length: '4 weeks',
       about: 'The software standard used in car electronics.',
       did: ['Worked with the course Port and Dio drivers on a TM4C123 (ARM Cortex-M4) board.'],
@@ -306,6 +308,7 @@ const SITE = {
     },
     {
       name: 'ARM Architecture Course',
+      image: 'certificate-edges-arm.jpg',
       by: 'Edges For Training', year: 'August 2024', length: '4 weeks',
       about: 'How ARM Cortex-M microcontrollers work inside.',
       did: ['Worked with GPIO, the SysTick timer and interrupts on the TM4C123 microcontroller.'],
@@ -317,6 +320,7 @@ const SITE = {
     },
     {
       name: 'Standard Embedded Systems Diploma',
+      image: 'certificate-edges-standard.jpg',
       by: 'Edges For Training', year: 'August 2024', length: '14 weeks',
       about: 'Embedded C from the basics to complete projects on AVR microcontrollers.',
       did: [
@@ -331,6 +335,7 @@ const SITE = {
     },
     {
       name: 'Injection Molding Simulation Course',
+      image: 'certificate-guc-injection-molding.jpg',
       by: 'German University in Cairo', year: 'August to September 2024',
       about: 'Simulating and improving plastic parts in Fusion 360.',
       did: [
@@ -345,6 +350,7 @@ const SITE = {
     },
     {
       name: 'Project Initiation: Starting a Successful Project',
+      image: 'certificate-google-project-initiation.jpg',
       by: 'Google, on Coursera', year: 'September 2025',
       about: 'How to set up a project before the work starts.',
       did: ['Completed the online course.'],
@@ -353,6 +359,7 @@ const SITE = {
     },
     {
       name: 'Foundations of Project Management',
+      image: 'certificate-google-project-foundations.jpg',
       by: 'Google, on Coursera', year: 'September 2025',
       about: 'What project managers do and how projects run from start to finish.',
       did: ['Completed the online course.'],
@@ -361,13 +368,13 @@ const SITE = {
     },
   ],
 
-  /* An empty one is not shown. email, phone and cv stay empty until you decide that they may be public. */
+  /* An empty one is not shown. cv is a PDF in the media folder. */
   contact: {
     text: 'Open to entry-level automation, PLC and control roles.',
-    email: '',
-    phone: '',
+    email: 'abdelhamid17thabet@gmail.com',
+    phone: '+20 106 626 8217',
     linkedin: 'https://www.linkedin.com/in/abdelhamid-thabet/',
     github: 'https://github.com/Abdelhamid17thabet',
-    cv: '',
+    cv: 'Abdelhamid_Thabet_Industrial_Automation_CV.pdf',
   },
 };

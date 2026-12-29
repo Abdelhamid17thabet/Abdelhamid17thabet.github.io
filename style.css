@@ -253,6 +253,7 @@ th { width: 34%; background: #dfe7f6; }
   .pinout { grid-template-columns: 120px minmax(0, 1fr); gap: 15px; }
   .pinout canvas { width: 120px; }
 }
+@media (max-width: 420px) { .glass a em { font-size: 21px; } }
 @media (max-width: 385px) { #nav button { padding: 6px; font-size: 14px; } }
 /* a phone held sideways, or a very low window */
 @media (max-width: 1099px) and (max-height: 520px) and (orientation: landscape) {

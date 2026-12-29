@@ -182,6 +182,7 @@ el('div.end', {}, el('button.reset', { id: 'reset', 'aria-label': 'Reset. Switch
     current = i;
     const name = p.video || p.image, half = Math.max(2, Math.ceil(tags.length / 2));
     const media = p.video ? missing(el('video', { src: file(p.video), poster: p.image ? file(p.image) : undefined, controls: true, muted: true, playsinline: true, preload: 'metadata' }), name)
+      : p.image && !isProject ? el('a', { href: file(p.image), title: 'Open full size', ...outside }, missing(el('img', { src: file(p.image), alt: `${p.name} certificate` }), name))
       : p.image ? missing(el('img', { src: file(p.image), alt: p.name }), name) : el('canvas', { width: 64, height: 40, 'data-scene': isProject ? p.screen : 'certificate' });
     const step = (text, by) => press(el('button', {}, text), () => turn(by));
     const pinout = el('canvas', { width: 60, height: half * 11 + 6, 'aria-hidden': 'true' });
