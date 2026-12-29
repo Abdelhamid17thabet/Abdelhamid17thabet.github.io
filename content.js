@@ -6,13 +6,14 @@ const SITE = {
   board: 'green',            // the colour of the board: 'green', 'blue', 'red', 'purple' or 'black'
 
   name: 'Abdelhamid Thabet',
-  role: 'Automation and Embedded Engineer',
-  line: 'Mechatronics graduate who programs PLCs, sets up motor drives and builds embedded control systems.',
+  role: 'Mechatronics Engineer',
+  line: 'I build machines that see, decide and move.',
   note: '',
 
   about: [
-    "I am a mechatronics graduate of the German University in Cairo, focused on industrial automation and embedded systems. I wrote the ladder logic for 8 simulated production lines on Siemens S7-1200, and tested lab programs on physical Siemens, Allen-Bradley and Schneider PLCs.",
-    "I also supported PLC production line maintenance during an internship at a pharmaceutical factory, and worked on embedded control software as a trainee at Valeo. I am open to any engineering role. My first choices are embedded, automation and control engineering.",
+    "A vehicle that finds its way by reading markers on the floor. A robotic arm that works alongside a second robot. A machine that checks the color of a box and picks the right stamp. I have worked on all of these, and each one needed mechanics, electronics and control to work together.",
+    "My projects cover PLC programming, embedded systems, robotics, computer vision, motor drives, pneumatics and 3D design. I studied mechatronics at the German University in Cairo, and trained at Valeo, EgyptAir, an engine factory and a pharmaceutical factory.",
+    "I am open to any engineering role.",
   ],
   photo: '',                 // optional: put a picture in the media folder and write 'media/me.jpg'
 
@@ -370,7 +371,7 @@ const SITE = {
 
   /* An empty one is not shown. cv is a PDF in the media folder. */
   contact: {
-    text: 'Open to any engineering role. First choices: embedded, automation and control.',
+    text: 'Open to any engineering role.',
     email: 'abdelhamid17thabet@gmail.com',
     phone: '+20 106 626 8217',
     linkedin: 'https://www.linkedin.com/in/abdelhamid-thabet/',
