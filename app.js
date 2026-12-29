@@ -114,6 +114,15 @@
   const ask = () => { if (root.classList.contains('dying')) show(); root.classList.remove('ask'); void root.offsetWidth; root.classList.add('ask'); clearTimeout(asking); asking = setTimeout(() => root.classList.remove('ask'), 1300); };
   const visit = node => { power(); node.scrollIntoView(); node.focus({ preventScroll: true }); };
   /* a wrong file name should say so instead of leaving an empty frame */
+  /* a note in the place of a picture until it has arrived */
+  const loading = img => {
+    if (img.complete && img.naturalWidth) return img;
+    const note = el('p.loading', { role: 'status' }, 'Loading the certificate...');
+    img.classList.add('waiting');
+    img.addEventListener('load', () => { note.remove(); img.classList.remove('waiting'); });
+    img.addEventListener('error', () => note.remove());
+    return [note, img];
+  };
   const missing = (node, name) => { node.onerror = () => node.replaceWith(el('p.missing', {}, `Could not show ${name}. Check the name, and use jpg, png or mp4`)); return node; };
 
   const about = list(SITE.about).filter(Boolean);
@@ -144,6 +153,15 @@
         el('span.number', {}, String(i + 1)),
         el('span.what', {}, el('b', {}, c.name), el('span', {}, [c.by, c.year].filter(Boolean).join(', '))),
         c.sample && el('span.sticker', {}, 'Sample')), () => openSheet(certificates, i))))));
+    /* the pictures are fetched one by one when the reader comes near, so a press shows them at once */
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      if (navigator.connection?.saveData) return;
+      const next = queue => { if (!queue.length) return; const img = new Image(); img.onload = img.onerror = () => next(queue.slice(1)); img.src = queue[0]; };
+      next(certificates.filter(c => c.image).map(c => file(c.image)));
+    }, { rootMargin: '600px' });
+    near.observe($('#certificates'));
   }
 
   /* ---- the serial terminal ---- */
@@ -182,7 +200,7 @@ el('div.end', {}, el('button.reset', { id: 'reset', 'aria-label': 'Reset. Switch
     current = i;
     const name = p.video || p.image, half = Math.max(2, Math.ceil(tags.length / 2));
     const media = p.video ? missing(el('video', { src: file(p.video), poster: p.image ? file(p.image) : undefined, controls: true, muted: true, playsinline: true, preload: 'metadata' }), name)
-      : p.image && !isProject ? el('a', { href: file(p.image), title: 'Open full size', ...outside }, missing(el('img', { src: file(p.image), alt: `${p.name} certificate` }), name))
+      : p.image && !isProject ? el('a', { href: file(p.image), title: 'Open full size', ...outside }, loading(missing(el('img', { src: file(p.image), alt: `${p.name} certificate` }), name)))
       : p.image ? missing(el('img', { src: file(p.image), alt: p.name }), name) : el('canvas', { width: 64, height: 40, 'data-scene': isProject ? p.screen : 'certificate' });
     const step = (text, by) => press(el('button', {}, text), () => turn(by));
     const pinout = el('canvas', { width: 60, height: half * 11 + 6, 'aria-hidden': 'true' });

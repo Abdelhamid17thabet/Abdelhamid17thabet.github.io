@@ -283,7 +283,7 @@ const SITE = {
     },
     {
       name: 'Embedded Systems Essentials Course',
-      image: 'certificate-siemens-embedded.jpg',
+      image: 'certificate-siemens-embedded.webp',
       by: 'Siemens Digital Industries Software', year: 'July to September 2025',
       about: 'An intensive program in embedded system design and development.',
       did: ['Completed the program and received its Certificate of Achievement.'],
@@ -296,7 +296,7 @@ const SITE = {
     },
     {
       name: 'AUTOSAR Software Design Course',
-      image: 'certificate-edges-autosar.jpg',
+      image: 'certificate-edges-autosar.webp',
       by: 'Edges For Training', year: 'October 2024', length: '4 weeks',
       about: 'The software standard used in car electronics.',
       did: ['Worked with the course Port and Dio drivers on a TM4C123 (ARM Cortex-M4) board.'],
@@ -308,7 +308,7 @@ const SITE = {
     },
     {
       name: 'ARM Architecture Course',
-      image: 'certificate-edges-arm.jpg',
+      image: 'certificate-edges-arm.webp',
       by: 'Edges For Training', year: 'August 2024', length: '4 weeks',
       about: 'How ARM Cortex-M microcontrollers work inside.',
       did: ['Worked with GPIO, the SysTick timer and interrupts on the TM4C123 microcontroller.'],
@@ -320,7 +320,7 @@ const SITE = {
     },
     {
       name: 'Standard Embedded Systems Diploma',
-      image: 'certificate-edges-standard.jpg',
+      image: 'certificate-edges-standard.webp',
       by: 'Edges For Training', year: 'August 2024', length: '14 weeks',
       about: 'Embedded C from the basics to complete projects on AVR microcontrollers.',
       did: [
@@ -335,7 +335,7 @@ const SITE = {
     },
     {
       name: 'Injection Molding Simulation Course',
-      image: 'certificate-guc-injection-molding.jpg',
+      image: 'certificate-guc-injection-molding.webp',
       by: 'German University in Cairo', year: 'August to September 2024',
       about: 'Simulating and improving plastic parts in Fusion 360.',
       did: [
@@ -350,7 +350,7 @@ const SITE = {
     },
     {
       name: 'Project Initiation: Starting a Successful Project',
-      image: 'certificate-google-project-initiation.jpg',
+      image: 'certificate-google-project-initiation.webp',
       by: 'Google, on Coursera', year: 'September 2025',
       about: 'How to set up a project before the work starts.',
       did: ['Completed the online course.'],
@@ -359,7 +359,7 @@ const SITE = {
     },
     {
       name: 'Foundations of Project Management',
-      image: 'certificate-google-project-foundations.jpg',
+      image: 'certificate-google-project-foundations.webp',
       by: 'Google, on Coursera', year: 'September 2025',
       about: 'What project managers do and how projects run from start to finish.',
       did: ['Completed the online course.'],

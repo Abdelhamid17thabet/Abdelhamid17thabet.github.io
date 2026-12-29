@@ -193,6 +193,8 @@ figure:has(> canvas) { width: auto; }
 figure canvas { margin: 0 auto; }
 figure img, figure video { display: block; width: auto; height: auto; max-width: 100%; max-height: min(66vh, 640px); }
 .missing { padding: 24px 0; }
+figure .loading { padding: 60px 24px; color: #fff; }
+figure img.waiting { height: 0; }
 figure .missing { padding: 24px; color: #fff; }
 table { width: 100%; margin-top: 21px; border-collapse: collapse; }
 th, td { padding: 6px 12px; border: 3px solid #17305f; text-align: left; vertical-align: top; font-weight: 400; }
