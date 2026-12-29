@@ -64,10 +64,10 @@
   const groupOf = p => String(p.group || 'Projects').trim();
   const groups = [...new Set(list(SITE.projects).filter(Boolean).map(groupOf))].map(title => ({ title, id: title === 'Projects' ? 'projects' : address(title, 'group') }));
   const place = p => groups.findIndex(g => g.title === groupOf(p));
-  const projects = list(SITE.projects).filter(Boolean).sort((a, b) => place(a) - place(b)).map((p, i) => {
+  const projects = list(SITE.projects).filter(Boolean).sort((a, b) => place(a) - place(b) || Boolean(b.featured) - Boolean(a.featured)).map((p, i) => {
     const name = String(p.name || 'Project without a name'), id = address(name, 'project-' + (i + 1));
     if (p.screen && !SCENES[word(p.screen)]) notice(`${name}: '${p.screen}' is not a screen. Choose one of ${Object.keys(SCENES).join(', ')}.`);
-    known(name, p, ['sample', 'check', 'group', 'diagrams', 'name', 'screen', 'short', 'about', 'points', 'facts', 'tags', 'image', 'video', 'videos', 'link']);
+    known(name, p, ['sample', 'check', 'featured', 'group', 'diagrams', 'name', 'screen', 'short', 'about', 'points', 'facts', 'tags', 'image', 'video', 'videos', 'link']);
     if (p.facts && !plainObject(p.facts)) notice(`${name}: facts needs pairs, like facts: { 'Status': 'Finished' }.`);
     return { ...p, name, id, group: groupOf(p), screen: word(p.screen), facts: plainObject(p.facts) ? p.facts : {}, link: linkOf(name, p.link) };
   });
@@ -75,7 +75,7 @@
     if (typeof c !== 'object') c = { name: c };
     const name = String(c.name || 'Certificate without a name');
     if (/\.pdf$/i.test(c.image ?? '')) { notice(`${name}: '${c.image}' is a PDF. Write it after pdf, not after image.`); c = { ...c, image: '', pdf: c.pdf || c.image }; }
-    known(name, c, ['sample', 'name', 'by', 'year', 'image', 'pdf', 'link']);
+    known(name, c, ['sample', 'name', 'by', 'year', 'length', 'about', 'did', 'learned', 'image', 'pdf', 'link']);
     if (typeof c.year === 'number' && (c.year < 2020 || c.year > 2100 || c.year % 1)) notice(`${name}: the page read the year as ${c.year}. Put quotes around it, also around 2025-06.`);
     return { ...c, name, id: address(name, 'certificate-' + (i + 1)), link: linkOf(name, c.link) };
   });
@@ -119,40 +119,18 @@
   const about = list(SITE.about).filter(Boolean);
   if (about.length || SITE.photo) section('about', '', el('article.shield', { 'data-node': true }, SITE.photo && missing(el('img', { src: file(SITE.photo), alt: SITE.name ?? '' }), SITE.photo), el('div', {}, el('h2', {}, 'About me'), about.map(text => el('p', {}, text)))));
 
-  /* the button above the projects swaps the pixel drawings for the real pictures and videos. A project without one keeps its drawing */
-  let real = false;
-  const swaps = [], calmly = matchMedia('(prefers-reduced-motion: reduce)');
-  const playing = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => { if (isIntersecting && real && !calmly.matches) target.play().catch(() => {}); else target.pause(); }));
-  const shotOf = p => {
-    const diagram = list(p.diagrams)[0]?.image;
-    if (p.video) return el('video.shot', { poster: p.image ? file(p.image) : undefined, 'data-src': file(p.video), muted: true, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true' });
-    return (p.image || diagram) && el('img.shot' + (p.image ? '' : '.plan'), { 'data-src': file(p.image || diagram), alt: '' });
-  };
-  const swap = () => {
-    real = !real;
-    root.classList.toggle('real', real);
-    for (const b of swaps) b.textContent = real ? 'Show pixel art' : 'Show real photos and videos';
-    for (const shot of $$('.shot')) {
-      if (real && !shot.getAttribute('src')) shot.src = shot.dataset.src; // nothing is downloaded before someone asks for it
-      if (shot.tagName === 'VIDEO') { shot.muted = true; playing.unobserve(shot); if (real) playing.observe(shot); else shot.pause(); }
-    }
-  };
-
+  const chip = p => press(el('button.chip', { 'data-node': true, 'aria-label': `${p.name}, open the datasheet` },
+    el('span.body', {}, el('span.screen', {}, el('canvas', { width: 64, height: 40, 'data-scene': p.screen })),
+      el('span.mark', {}, el('b', {}, p.name), el('i.led', {})),
+      (p.short || p.about) && el('span.short', {}, p.short || p.about),
+      el('span.pad', {}, p.video ? 'Open, with video' : 'Open datasheet')),
+    (p.sample || p.check) && el('span.sticker', {}, p.sample ? 'Sample' : 'To confirm')), () => openSheet(projects, projects.indexOf(p)));
+  /* a few projects in the last row would leave a gap, so the row length follows their number */
+  const chips = own => el('div.chips' + (own.length === 1 ? '.alone' : ''), { style: `--wide:${own.length < 5 ? own.length : own.length < 7 ? 3 : 4}` }, own.map(chip));
   for (const { title, id } of groups) {
-    const own = projects.filter(p => p.group === title), wide = own.length < 5 ? own.length : own.length < 7 ? 3 : 4;
-    const node = section(id, title, el('div.chips' + (own.length === 1 ? '.alone' : ''), { style: `--wide:${wide}` }, own.map(p =>
-      press(el('button.chip', { 'data-node': true, 'aria-label': `${p.name}, open the datasheet` },
-        el('span.body', {}, el('span.screen', {}, el('canvas', { width: 64, height: 40, 'data-scene': p.screen }), shotOf(p)),
-          el('span.mark', {}, el('b', {}, p.name), el('i.led', {})),
-          (p.short || p.about) && el('span.short', {}, p.short || p.about),
-          el('span.pad', {}, 'Open datasheet')),
-        (p.sample || p.check) && el('span.sticker', {}, p.sample ? 'Sample' : 'To confirm')), () => openSheet(projects, projects.indexOf(p))))));
-    if (own.some(p => p.video || p.image || list(p.diagrams).length)) {
-      const button = press(el('button.swap', { type: 'button' }, 'Show real photos and videos'), swap), heading = $('h2', node), bar = el('div.bar');
-      heading.replaceWith(bar);
-      bar.append(heading, button);
-      swaps.push(button);
-    }
+    const own = projects.filter(p => p.group === title), best = own.filter(p => p.featured), others = own.filter(p => !p.featured);
+    if (best.length && others.length) section(id, title, el('h3.row', {}, 'Featured'), chips(best), el('h3.row', {}, 'More projects'), chips(others));
+    else section(id, title, chips(own));
   }
 
   if (skills.length) section('skills', 'Skills', el('div.switches', {}, skills.map(([name, items]) => el('div.dip', { 'data-node': true }, el('h3', {}, name), el('ul', {}, items.map((item, i) => el('li', { style: `--wait:${i * 110}ms` }, el('i', {}), el('span', {}, item))))))));
@@ -161,7 +139,7 @@
   if (certificates.length) {
     section('certificates', 'Certificates',
       el('div.machine', { 'data-node': true, role: 'img', 'aria-label': 'Pixel drawing of a conveyor. Every box is one certificate and gets a stamp. The list below has the same certificates' }, el('canvas', { height: 84 })),
-      el('p.how', {}, 'Press a box or its name to open the certificate.'),
+      el('p.how', {}, 'Press a certificate to see what I did and learned.'),
       el('ol.passed', { style: `--wide:${certificates.length % 3 ? Math.min(2, certificates.length) : 3}` }, certificates.map((c, i) => el('li', {}, press(el('button.cert', { 'aria-haspopup': 'dialog' },
         el('span.number', {}, String(i + 1)),
         el('span.what', {}, el('b', {}, c.name), el('span', {}, [c.by, c.year].filter(Boolean).join(', '))),
@@ -200,7 +178,7 @@ el('div.end', {}, el('button.reset', { id: 'reset', 'aria-label': 'Reset. Switch
   const sheet = $('#sheet'), framed = self !== top; // inside a frame the history belongs to the page around it
   let shelf = projects, current = -1, before = null; // shelf = the list that the open sheet belongs to
   function fillSheet(i) {
-    const p = shelf[i], many = shelf.length, isProject = shelf === projects, tags = list(p.tags), facts = Object.entries(isProject ? p.facts ?? {} : { 'Given by': p.by, 'Year': p.year }).filter(([, v]) => v);
+    const p = shelf[i], many = shelf.length, isProject = shelf === projects, tags = list(p.tags), facts = Object.entries(isProject ? p.facts ?? {} : { 'Given by': p.by, 'Date': p.year, 'Length': p.length }).filter(([, v]) => v);
     current = i;
     const name = p.video || p.image, half = Math.max(2, Math.ceil(tags.length / 2));
     const media = p.video ? missing(el('video', { src: file(p.video), poster: p.image ? file(p.image) : undefined, controls: true, muted: true, playsinline: true, preload: 'metadata' }), name)
@@ -213,16 +191,20 @@ el('div.end', {}, el('button.reset', { id: 'reset', 'aria-label': 'Reset. Switch
       el('header', {}, el('div', {}, el('h2', { id: 'sheet-title', tabindex: '-1' }, p.name), el('p', {}, (isProject ? (p.sample ? 'Sample datasheet' : 'Datasheet') : p.sample ? 'Sample certificate' : 'Certificate') + (many > 1 ? `, ${i + 1} of ${many}` : ''))),
         el('nav', {}, many > 1 && [step('Previous', -1), step('Next', 1)], press(el('button.close', {}, 'Close'), shut))),
       el('div.columns', {},
-        !isProject ? el('div', {}, table, p.pdf && el('p', {}, el('a.link', { href: file(p.pdf), ...outside }, 'Open the PDF')), p.link && el('p', {}, el('a.link', { href: p.link, ...outside }, 'Check it online'))) : el('div', {},
+        !isProject ? el('div', {},
+          p.about && el('p.lead', {}, p.about),
+          list(p.did).length > 0 && [el('h3', {}, 'What I did'), el('ul', {}, list(p.did).map(x => el('li', {}, x)))],
+          list(p.learned).length > 0 && [el('h3', {}, 'What I learned'), el('ul', {}, list(p.learned).map(x => el('li', {}, x)))],
+          p.pdf && el('p', {}, el('a.link', { href: file(p.pdf), ...outside }, 'Open the PDF')), p.link && el('p', {}, el('a.link', { href: p.link, ...outside }, 'Check it online'))) : el('div', {},
           (p.about || p.short) && [el('h3', {}, 'Description'), p.short && p.about && el('p.lead', {}, p.short), el('p', {}, p.about || p.short)],
           list(p.points).length > 0 && [el('h3', {}, 'How it works'), el('ul', {}, list(p.points).map(x => el('li', {}, x)))],
           p.link && el('p', {}, el('a.link', { href: p.link, ...outside }, 'Open the project page'))),
         el('div', {}, el('figure', {}, media),
-          isProject && table,
+          table,
           isProject && tags.length > 0 && [el('h3', {}, 'Pins'), el('div.pinout', {}, pinout, el('ol', {}, tags.map((tag, n) => el('li', {}, el('b', {}, String(n + 1)), String(tag)))))])),
       isProject && list(p.videos).length > 0 && el('div.diagrams.clips', {}, list(p.videos).map(v => el('figure', {},
-        el('figcaption', {}, v.text || 'Video'),
-        missing(el('video', { src: file(v.video), poster: v.image ? file(v.image) : undefined, controls: true, muted: true, playsinline: true, preload: 'metadata' }), v.video)))),
+        el('figcaption', {}, v.text || (v.video ? 'Video' : 'Photo')),
+        !v.video ? missing(el('img', { src: file(v.image), alt: `${p.name}: ${v.text || 'photo'}` }), v.image) : missing(el('video', { src: file(v.video), poster: v.image ? file(v.image) : undefined, controls: true, muted: true, playsinline: true, preload: 'metadata' }), v.video)))),
       isProject && list(p.diagrams).length > 0 && el('div.diagrams', {}, list(p.diagrams).map(g => el('figure', {},
         el('figcaption', {}, g.text || 'Diagram', el('span', {}, 'press the picture for full size')),
         el('a', { href: file(g.image), ...outside }, missing(el('img', { src: file(g.image), alt: `${p.name}: ${g.text || 'diagram'}` }), g.image)))))));

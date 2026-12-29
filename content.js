@@ -20,7 +20,9 @@ const SITE = {
      group    = the section it belongs to. Sections appear in the order in which they are first used here.
      short    = the line on the chip. about = the longer text in the datasheet. points = the bullets under "How it works".
      diagrams = wide pictures under the text: { image: 'media/x.png', text: 'caption' }.
-     videos   = more videos under the text: { video: 'media/x.mp4', image: 'media/x.jpg', text: 'caption' }.
+     videos   = more videos or photos under the text: { video: 'media/x.mp4', image: 'media/x.jpg', text: 'caption' }.
+                Leave out video to show only the photo.
+     featured: true = puts the project in the Featured row at the top of its section.
      check: true = shows a "To confirm" sticker, and stops the build until you delete it.
      screen   = the little picture on the chip. Choose one of:
                 'turntable' 'batching' 'bottles' 'lift' 'heights' 'colors' 'motor' 'drive' 'stamp'
@@ -31,6 +33,7 @@ const SITE = {
     {
       group: 'Automation',
       name: 'Turntable sorting line',
+      featured: true,
       screen: 'turntable',
       short: 'Splits one flow of boxes evenly between two conveyors by using a rotating turntable.',
       about: 'A PLC program that loads each box onto a turntable, rotates it, and unloads it to one of two outgoing conveyors in turn.',
@@ -141,6 +144,7 @@ const SITE = {
     {
       group: 'Automation',
       name: 'Pneumatic stamping machine',
+      featured: true,
       screen: 'stamp',
       short: 'A three-cylinder machine that detects object color and selects one of two stamps.',
       about: 'A university machine controlled by relay logic only, without a PLC. A sensor detects the box type, one cylinder moves the stamp holder, and the chosen stamp comes down.',
@@ -157,6 +161,7 @@ const SITE = {
     {
       group: 'Automation',
       name: 'Automated guided vehicle (thesis)',
+      featured: true,
       screen: 'follower',
       short: 'A vehicle that follows a marked path, stops at loading points and returns home.',
       about: 'My bachelor thesis covers the navigation and perception module. A downward camera reads ArUco markers on the floor, a Raspberry Pi calculates the position error, and an Arduino Uno corrects the motors.',
@@ -179,6 +184,7 @@ const SITE = {
     {
       group: 'Embedded',
       name: 'Door locker security system',
+      featured: true,
       screen: 'lights',
       short: 'A password-protected door built from two ATmega32 microcontrollers that talk over UART.',
       about: 'One microcontroller handles the keypad and display. The other checks the password and drives the door motor and buzzer.',
@@ -203,12 +209,14 @@ const SITE = {
       ],
       facts: { 'My role': 'Development, in a team of three', 'Status': 'Course project', 'Year': '2023' },
       tags: ['Arduino', 'C++', 'FreeRTOS', 'PI control', 'Encoder', 'Bluetooth'],
-      image: 'media/cruise-control-car.jpg',
+      image: 'media/cruise-control.jpg',
       video: 'media/cruise-control.mp4',
+      videos: [{ image: 'media/cruise-control-car.jpg', text: 'The car' }],
     },
     {
       group: 'Embedded',
       name: 'Marker-following car',
+      featured: true,
       screen: 'marker',
       short: 'A small car that sees an ArUco marker through a camera and steers after it.',
       about: 'The vision program finds the marker in each camera frame and sends its distance from the image center to an Arduino, which steers by changing the left and right motor speeds.',
@@ -227,18 +235,22 @@ const SITE = {
       group: 'Embedded',
       name: '4-axis robotic arm',
       screen: 'arm',
-      short: 'A small robotic arm that moves smoothly between points calculated in MATLAB.',
+      short: 'A 3D-printed robotic arm that pierces a part held by a second robot.',
       about: 'MATLAB calculates the joint angles needed to reach a point, plans a smooth movement and sends the angles to an Arduino that drives four servo motors.',
       points: [
         'Inverse kinematics solved with the Newton-Raphson method.',
         'Cubic trajectories start and stop each joint at zero speed.',
         'The movement was also simulated in Simscape and CoppeliaSim.',
+        'Two robots share the job: the other one places the part, and this arm pierces it.',
       ],
       facts: { 'My role': 'Team project, shared work', 'Status': 'Course project', 'Year': '2024' },
       tags: ['MATLAB', 'Simscape', 'CoppeliaSim', 'Arduino', 'Servo motors'],
       image: 'media/robotic-arm.jpg',
       video: 'media/robotic-arm.mp4',
-      videos: [{ video: 'media/arm-simulation.mp4', image: 'media/arm-simulation.jpg', text: 'Simulation in CoppeliaSim' }],
+      videos: [
+        { video: 'media/arm-two-robots.mp4', image: 'media/arm-two-robots.jpg', text: 'Working with a second robot' },
+        { video: 'media/arm-simulation.mp4', image: 'media/arm-simulation.jpg', text: 'Simulation in CoppeliaSim' },
+      ],
     },
   ],
 
@@ -250,15 +262,103 @@ const SITE = {
     'Simulation and design': ['Factory I/O', 'S7-PLCSIM', 'FluidSIM', 'CADe_SIMU', 'SolidWorks, Fusion 360', 'MATLAB, Simulink'],
   },
 
-  /* Certificates and courses. image, pdf and link are optional. */
+  /* Certificates and courses. did and learned are the lists people see when they press one.
+     length, about, image, pdf and link are optional. */
   certificates: [
-    { name: 'Basic Control Diploma', by: 'HA for Industrial Automation', year: '2026' },
-    { name: 'AUTOSAR', by: 'Edges For Training', year: '2024' },
-    { name: 'ARM', by: 'Edges For Training', year: '2024' },
-    { name: 'Standard Embedded Systems Diploma', by: 'Edges For Training', year: '2024' },
-    { name: 'Injection Molding Simulation', by: 'German University in Cairo', year: '2024' },
-    { name: 'Foundations of Project Management', by: 'Google, Coursera', year: '2025', link: 'https://coursera.org/verify/94FN8HTSCD56' },
-    { name: 'Project Initiation', by: 'Google, Coursera', year: '2025', link: 'https://coursera.org/verify/TWV7UU7KXQHM' },
+    {
+      name: 'Basic Control Diploma',
+      by: 'HA for Industrial Automation', year: 'March to June 2026',
+      about: 'PLC programming, classic control and motor drives.',
+      did: [
+        'Wrote the ladder logic for 8 simulated production lines on Siemens S7-1200, and tested them in Factory I/O.',
+        'Wrote 8 PLC lab programs and tested them on physical Siemens, Allen-Bradley and Schneider PLCs.',
+        'Drew relay control circuits in CADe_SIMU, such as star-delta starting, forward/reverse and timed motor sequences.',
+        'Set up Yaskawa, Delta and LS motor drives, in simulation and on physical drives.',
+      ],
+      learned: [
+        'PLC programming in TIA Portal: timers, counters, latches and interlocks.',
+        'Relay and contactor control, and phase-sequence protection.',
+        'Drive setup: V/f control, ramps, multi-step speeds, and 0-10 V speed control.',
+      ],
+    },
+    {
+      name: 'Embedded Systems Essentials Course',
+      by: 'Siemens Digital Industries Software', year: 'July to September 2025',
+      about: 'An intensive program in embedded system design and development.',
+      did: ['Completed the program and received its Certificate of Achievement.'],
+      learned: [
+        'Embedded architecture: microcontrollers, memory and toolchains.',
+        'Real-time operating systems, bootloaders and CAN communication.',
+        'Introduction to AUTOSAR, system security, and hardware-software integration.',
+        'Agile development and functional safety for embedded applications.',
+      ],
+    },
+    {
+      name: 'AUTOSAR Software Design Course',
+      by: 'Edges For Training', year: 'October 2024', length: '4 weeks',
+      about: 'The software standard used in car electronics.',
+      did: ['Worked with the course Port and Dio drivers on a TM4C123 (ARM Cortex-M4) board.'],
+      learned: [
+        'The layers of AUTOSAR software and how device drivers fit into them.',
+        'MISRA C rules for safer code.',
+        'CAN and LIN, the networks that connect the controllers in a car.',
+      ],
+    },
+    {
+      name: 'ARM Architecture Course',
+      by: 'Edges For Training', year: 'August 2024', length: '4 weeks',
+      about: 'How ARM Cortex-M microcontrollers work inside.',
+      did: ['Worked with GPIO, the SysTick timer and interrupts on the TM4C123 microcontroller.'],
+      learned: [
+        'Cortex-M architecture and interrupt handling with the NVIC.',
+        'System and fault exceptions.',
+        'Memory protection (MPU) and clock setup (PLL).',
+      ],
+    },
+    {
+      name: 'Standard Embedded Systems Diploma',
+      by: 'Edges For Training', year: 'August 2024', length: '14 weeks',
+      about: 'Embedded C from the basics to complete projects on AVR microcontrollers.',
+      did: [
+        'Built a door locker security system with two ATmega32 microcontrollers.',
+        'Built a fan speed controller.',
+      ],
+      learned: [
+        'C programming and data structures: linked lists, stacks and queues.',
+        'Drivers for AVR microcontrollers, such as GPIO, ADC and UART.',
+        'Real-time operating systems and software engineering basics.',
+      ],
+    },
+    {
+      name: 'Injection Molding Simulation Course',
+      by: 'German University in Cairo', year: 'August to September 2024',
+      about: 'Simulating and improving plastic parts in Fusion 360.',
+      did: [
+        'Simulated injection molding cycles, and analyzed filling and warpage to find problems before production.',
+        'Programmed the milling of spoon, mouse and bowl molds with Inventor CAM and Fusion 360, and generated the G-code.',
+      ],
+      learned: [
+        'Plastic materials and the design limits of plastic parts.',
+        'How process settings change the quality of a part.',
+        'Generative design, and improving a design by simulating it again.',
+      ],
+    },
+    {
+      name: 'Project Initiation: Starting a Successful Project',
+      by: 'Google, on Coursera', year: 'September 2025',
+      about: 'How to set up a project before the work starts.',
+      did: ['Completed the online course.'],
+      learned: ['Setting measurable goals, deliverables and success criteria.', 'Managing scope, and weighing the benefits and costs of a project.', 'Project charters, stakeholder analysis and RACI charts.'],
+      link: 'https://coursera.org/verify/TWV7UU7KXQHM',
+    },
+    {
+      name: 'Foundations of Project Management',
+      by: 'Google, on Coursera', year: 'September 2025',
+      about: 'What project managers do and how projects run from start to finish.',
+      did: ['Completed the online course.'],
+      learned: ['Project management roles, skills and responsibilities.', 'The project life cycle and the main project management methods.', 'How organizational structure and culture affect a project.'],
+      link: 'https://coursera.org/verify/94FN8HTSCD56',
+    },
   ],
 
   /* An empty one is not shown. email, phone and cv stay empty until you decide that they may be public. */
