@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- These lines are what Google and link previews show. -->
+<title>Abdelhamid Thabet | PLC and Automation Engineer</title>
+<meta name="description" content="Portfolio of Abdelhamid Thabet: PLC programs, motor drives, a pneumatic machine, a guided vehicle and embedded systems projects.">
+<meta property="og:title" content="Abdelhamid Thabet | PLC and Automation Engineer">
+<meta property="og:description" content="PLC programs, motor drives, a pneumatic machine, a guided vehicle and embedded systems projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230f6b45' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23e5b54b' d='M1 3h14v2H1zM1 7h14v2H1zM1 11h14v2H1z'/%3E%3Cpath fill='%2314191f' d='M3 2h10v12H3z'/%3E%3Cpath fill='%235dff8f' d='M5 4h2v2H5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=aa782ba4">
+</head>
+<body>
+<main id="board">
+  <canvas id="copper" aria-hidden="true"></canvas>
+  <canvas id="signal" aria-hidden="true"></canvas>
+
+  <header id="top" class="hero">
+    <h1 id="name"></h1>
+    <p id="role"></p>
+    <div class="supply">
+      <button id="power" aria-describedby="hint"><canvas id="supply" width="112" height="84" aria-hidden="true"></canvas><span class="hidden" id="power-text">Power on</span></button>
+      <p id="hint" role="status">Press to start</p>
+    </div>
+    <p id="line"></p>
+    <nav id="nav" aria-label="Sections"></nav>
+    <p id="note"></p>
+  </header>
+
+  <div id="sections"></div>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<noscript><p class="problem">This page needs JavaScript.</p></noscript>
+<script>addEventListener('error', e => { if (e.target.tagName === 'SCRIPT') document.body.innerHTML = '<p class="problem" style="max-width:620px;margin:12vh auto;padding:24px;background:#fff;color:#222"><b>Some files are missing.</b> If this came in a zip, extract the whole zip first and then open index.html again.</p>'; }, true);</script>
+<script src="content.js?v=11fa1108"></script>
+<script src="art.js?v=2e808540"></script>
+<script src="app.js?v=5f6838c7"></script>
+</body>
+</html>
